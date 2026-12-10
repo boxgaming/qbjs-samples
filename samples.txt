@@ -113,3 +113,4 @@
 "blockout.bas", "Blockout", "FellippeHeitor", "A Breakout clone with DXBall aspirations.", "Games"
 "turtle-graphics.bas", "Turtle Graphics", "sprezzo", "Basic "turtle graphics" setup. Draws a Koch snowflake by default.", "Graphics"
 "tinybasic.zip", "Tiny Basic", "eddavis", "Tiny Basic by Ed Davis", "Interpreter"
+"thermal.bas", "Thermal", "FellippeHeitor", "Mouse Heat Map - Keep the mouse still: the spot keeps heating up and the heat spreads to its neighbors. When the mouse leaves, the area slowly cools down. Sparks rise from the hot areas.", "Graphics"
