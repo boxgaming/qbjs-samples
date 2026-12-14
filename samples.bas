@@ -1,13 +1,14 @@
 Import Dom From "lib/web/dom.bas"
 Import String From "lib/lang/string.bas"
 
-Const BASE_URL = "?src=https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples/"
+Const BASE_URL = "?src=https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/"'samples/"
 
 Dim Shared As Object amap(), cmap()
 ReDim Shared As String alist(0), clist(0)
-Dim Shared As String lastSelected, baseImgUrl
+Dim Shared As String lastSelected, baseImgUrl, collection
 baseImgUrl = "/qbjs/"
 If document.location.pathname = "/" Then baseImgUrl = ""
+collection = "qb64.com"
 
 Dim o As Object
 o = Dom.GetImage(0)
@@ -119,7 +120,7 @@ If h Then
     String.Split h, "=", parts
     If UBound(parts) = 2 Then
         If parts(1) = "#src" Then
-            iframe.src = server.value + BASE_URL + parts(2)
+            iframe.src = server.value + SamplePath(parts(2))'BASE_URL + "samples/" + parts(2)
         ElseIf parts(1) = "#author" Or parts(1) = "#category" Then
             Dim selectedValue As String
             selectedValue = parts(2)
@@ -135,7 +136,11 @@ End If
 Sub GetSamples
     Dim As String filename, path, pname, author, desc, categories, ts
     ts = Str$(Timer)
-    filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts=" + ts
+    If collection = "" Then
+        filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts=" + ts
+    Else
+        filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/collection/" + collection + ".txt?ts=" + ts
+    End If
     Open filename For Input As #1
     While Not EOF(1)
     Input #1, path, pname, author, desc, categories
@@ -155,8 +160,12 @@ Sub GetSamples
     
     Close #1
     ' Delete the cached file
-    Kill "/raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts=" + ts
+    Kill filename'"/raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts=" + ts
 End Sub
+
+Function SampleURL(filename As String)
+    SampleURL = BASE_URL + "samples/" + filename
+End Function
 
 Sub OnResize
     iframe.style.height = (_ResizeHeight) + "px"
@@ -164,7 +173,7 @@ Sub OnResize
 End Sub
 
 Sub OnClickSample (event As Object)
-    iframe.src = server.value + BASE_URL + event.target.samplePath
+    iframe.src = server.value + SampleURL(event.target.samplePath) 'BASE_URL + "samples/" + event.target.samplePath
     lastSelected = event.target.samplePath
 End Sub
 
@@ -172,7 +181,7 @@ Sub OnChangeServer (event As Object)
     Dim url As String
     url = server.value
     If lastSelected Then
-        url = url + BASE_URL + lastSelected
+        url = url + SamplePath(lastSelected) 'BASE_URL + "samples/" + lastSelected
     End If
     iframe.src = url
 End Sub
