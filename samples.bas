@@ -1,14 +1,33 @@
 Import Dom From "lib/web/dom.bas"
 Import String From "lib/lang/string.bas"
 
-Const BASE_URL = "?src=https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/"'samples/"
+Const BASE_URL = "?src=https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/"
 
 Dim Shared As Object amap(), cmap()
 ReDim Shared As String alist(0), clist(0)
 Dim Shared As String lastSelected, baseImgUrl, collection
 baseImgUrl = "/qbjs/"
 If document.location.pathname = "/" Then baseImgUrl = ""
-collection = "qb64.com"
+
+' Handle bookmark anchor
+Dim As String selectedFilter, selectedSample, h
+h = document.location.hash
+If h Then
+    ReDim As String opts(), parts()
+    String.Split Mid$(h, 2), "&", opts
+    For i = 1 To UBound(opts)
+        String.Split opts(i), "=", parts
+        If UBound(parts) = 2 Then
+            If parts(1) = "collection" Then
+                collection = parts(2)
+            ElseIf parts(1) = "src" Then
+                selectedSample = parts(2)
+            ElseIf parts(1) = "author" Or parts(1) = "category" Then
+                selectedFilter = parts(2)
+            End If
+        End If
+    Next i
+End If
 
 Dim o As Object
 o = Dom.GetImage(0)
@@ -112,26 +131,15 @@ $End If
 Dom.Event win, "resize", @OnResize
 FireResize
 
-' Handle bookmark anchor
-Dim h As String
-h = document.location.hash
-If h Then
-    ReDim parts() As String
-    String.Split h, "=", parts
-    If UBound(parts) = 2 Then
-        If parts(1) = "#src" Then
-            iframe.src = server.value + SamplePath(parts(2))'BASE_URL + "samples/" + parts(2)
-        ElseIf parts(1) = "#author" Or parts(1) = "#category" Then
-            Dim selectedValue As String
-            selectedValue = parts(2)
-            $If Javascript Then
-                filter.value = decodeURI(selectedValue)
-                filter.dispatchEvent(new Event("change"));
-            $End If
-        End If
-    End If
+If selectedFilter Then
+    $If Javascript Then
+        filter.value = decodeURI(selectedFilter)
+        filter.dispatchEvent(new Event("change"));
+    $End If
 End If
-
+If selectedSample Then
+    iframe.src = server.value + SampleURL(selectedSample)
+End If
 
 Sub GetSamples
     Dim As String filename, path, pname, author, desc, categories, ts
@@ -139,7 +147,7 @@ Sub GetSamples
     If collection = "" Then
         filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts=" + ts
     Else
-        filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/collection/" + collection + ".txt?ts=" + ts
+        filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/collections/" + collection + ".txt?ts=" + ts
     End If
     Open filename For Input As #1
     While Not EOF(1)
@@ -148,7 +156,11 @@ Sub GetSamples
     Dim As Object li, a
         li = Dom.Create("li", slist)
         a = Dom.Create("a", li, pname)
-        a.href = "#src=" + path
+        If collection = "" Then
+            a.href = "#src=" + path
+        Else
+            a.href = "#collection=" + collection + "&src=" + path
+        End If
         a.samplePath = path
         a.categories = categories
         li.sortName = pname
@@ -160,11 +172,15 @@ Sub GetSamples
     
     Close #1
     ' Delete the cached file
-    Kill filename'"/raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts=" + ts
+    Kill filename
 End Sub
 
 Function SampleURL(filename As String)
-    SampleURL = BASE_URL + "samples/" + filename
+    If collection = "" Then
+        SampleURL = BASE_URL + "samples/" + filename
+    Else
+        SampleURL = BASE_URL + "collections/" + collection + "/" + filename
+    End If
 End Function
 
 Sub OnResize
@@ -173,7 +189,7 @@ Sub OnResize
 End Sub
 
 Sub OnClickSample (event As Object)
-    iframe.src = server.value + SampleURL(event.target.samplePath) 'BASE_URL + "samples/" + event.target.samplePath
+    iframe.src = server.value + SampleURL(event.target.samplePath)
     lastSelected = event.target.samplePath
 End Sub
 
@@ -181,7 +197,7 @@ Sub OnChangeServer (event As Object)
     Dim url As String
     url = server.value
     If lastSelected Then
-        url = url + SamplePath(lastSelected) 'BASE_URL + "samples/" + lastSelected
+        url = url + SampleURL(lastSelected)
     End If
     iframe.src = url
 End Sub
@@ -194,12 +210,14 @@ Sub OnChangeFilter (event As Object)
         Exit Sub
     End If
     SetVisible 0
+    Dim c As String
+    If collection Then c = "collection=" + collection + "&"
     Dim o As Object
     If opt.ftype = "author" Then
-        location.hash = "author=" + opt.value
+        location.hash = c + "author=" + opt.value
         o = amap(opt.value)
     Else
-        location.hash = "category=" + opt.value
+        location.hash = c + "category=" + opt.value
         o = cmap(opt.value)
     End If
     Dim i As Integer

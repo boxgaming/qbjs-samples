@@ -959,21 +959,39 @@ func_Window: func_Window,
 }
 var Dom = await __qblib_lib_web_dom_bas();
 var String = await __qblib_lib_lang_string_bas();
-/* global constants: */ const BASE_URL  =   "?src=https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples/"; 
-/* shared variables: */ var amap = QB.initArray([0], {}); var cmap = QB.initArray([0], {}); var alist = QB.initArray([0], ''); var clist = QB.initArray([0], ''); var lastSelected = ''; var baseImgUrl = ''; var panel = {}; var header = {}; var headerTitle = {}; var slist = {}; var filter = {}; var collapse = {}; var server = {}; var spanel = {}; var iframe = {}; 
+/* global constants: */ const BASE_URL  =   "?src=https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/"; 
+/* shared variables: */ var amap = QB.initArray([0], {}); var cmap = QB.initArray([0], {}); var alist = QB.initArray([0], ''); var clist = QB.initArray([0], ''); var lastSelected = ''; var baseImgUrl = ''; var collection = ''; var panel = {}; var header = {}; var headerTitle = {}; var slist = {}; var filter = {}; var collapse = {}; var server = {}; var spanel = {}; var iframe = {}; 
 /* static method variables: */ 
 async function main() {
 QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y', type: 'LONG' }], GXDEVICEINPUT:[{ name: 'deviceId', type: 'INTEGER' }, { name: 'deviceType', type: 'INTEGER' }, { name: 'inputType', type: 'INTEGER' }, { name: 'inputId', type: 'INTEGER' }, { name: 'inputValue', type: 'INTEGER' }], FETCHRESPONSE:[{ name: 'ok', type: 'INTEGER' }, { name: 'status', type: 'INTEGER' }, { name: 'statusText', type: 'STRING' }, { name: 'text', type: 'STRING' }]});
     await GX.registerGameEvents(function(e){});
     QB.sub_Screen(0);
 
-/* implicit variables: */ 
+/* implicit variables: */ var i = 0;  /* SINGLE */ 
    QB.resizeArray(amap, [], {}, false);  /* OBJECT */ QB.resizeArray(cmap, [], {}, false);  /* OBJECT */ 
    QB.resizeArray(alist, [{l:0,u: 0}], '', false);  /* STRING */ QB.resizeArray(clist, [{l:0,u: 0}], '', false);  /* STRING */ 
-   lastSelected = '';  /* STRING */ baseImgUrl = '';  /* STRING */ 
+   lastSelected = '';  /* STRING */ baseImgUrl = '';  /* STRING */ collection = '';  /* STRING */ 
    baseImgUrl = "/qbjs/";
    if ( document.location.pathname ==  "/" ) {
       baseImgUrl = "";
+   }
+   var selectedFilter = '';  /* STRING */ var selectedSample = '';  /* STRING */ var h = '';  /* STRING */ 
+   h =  document.location.hash;
+   if ( h) {
+      var opts = QB.initArray([], '');  /* STRING */ var parts = QB.initArray([], '');  /* STRING */ 
+      await String.sub_Split( (QB.func_Mid(  h,    2)) ,   "&" ,    opts);
+      var ___v3640187 = 0; ___l9495566: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  opts))) : ( i >= (QB.func_UBound(  opts)));  i+=1) { if (QB.halted()) { return; } ___v3640187++;   if (___v3640187 % 100 == 0) { await QB.autoLimit(); }
+         await String.sub_Split( QB.arrayValue(opts, [ i]).value ,   "=" ,    parts);
+         if ((QB.func_UBound(  parts))  ==   2) {
+            if (QB.arrayValue(parts, [ 1]).value  ==  "collection" ) {
+               collection = QB.arrayValue(parts, [ 2]).value;
+            } else if (QB.arrayValue(parts, [ 1]).value  ==  "src" ) {
+               selectedSample = QB.arrayValue(parts, [ 2]).value;
+            } else if (QB.arrayValue(parts, [ 1]).value  ==  "author"  | QB.arrayValue(parts, [ 1]).value  ==  "category" ) {
+               selectedFilter = QB.arrayValue(parts, [ 2]).value;
+            }
+         }
+      } 
    }
    var o = {};  /* OBJECT */ 
    o = (await Dom.func_GetImage(  0));
@@ -1017,12 +1035,12 @@ QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y'
    grpa = (await Dom.func_Create( "optgroup" ,    filter));
    grpa.label = "Author";
    var i = 0;  /* INTEGER */ 
-   var ___v3640187 = 0; ___l9495566: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v3640187++;   if (___v3640187 % 100 == 0) { await QB.autoLimit(); }
+   var ___v7671117 = 0; ___l5248684: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v7671117++;   if (___v7671117 % 100 == 0) { await QB.autoLimit(); }
       opt = (await Dom.func_Create( "option" ,    grpc,   QB.arrayValue(clist, [ i]).value));
       opt.ftype = "category";
       opt.value = QB.arrayValue(clist, [ i]).value;
    } 
-   var ___v7671117 = 0; ___l5248684: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v7671117++;   if (___v7671117 % 100 == 0) { await QB.autoLimit(); }
+   var ___v5924582 = 0; ___l535045: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v5924582++;   if (___v5924582 % 100 == 0) { await QB.autoLimit(); }
       opt = (await Dom.func_Create( "option" ,    grpa,   QB.arrayValue(alist, [ i]).value));
       opt.ftype = "author";
       opt.value = QB.arrayValue(alist, [ i]).value;
@@ -1064,23 +1082,14 @@ QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y'
 //-------- END JS native code block --------
    await Dom.sub_Event(  win,   "resize" ,    sub_OnResize);
    await sub_FireResize();
-   var h = '';  /* STRING */ 
-   h =  document.location.hash;
-   if ( h) {
-      var parts = QB.initArray([], '');  /* STRING */ 
-      await String.sub_Split(  h,   "=" ,    parts);
-      if ((QB.func_UBound(  parts))  ==   2) {
-         if (QB.arrayValue(parts, [ 1]).value  ==  "#src" ) {
-            iframe.src =  server.value +  BASE_URL + QB.arrayValue(parts, [ 2]).value;
-         } else if (QB.arrayValue(parts, [ 1]).value  ==  "#author"  | QB.arrayValue(parts, [ 1]).value  ==  "#category" ) {
-            var selectedValue = '';  /* STRING */ 
-            selectedValue = QB.arrayValue(parts, [ 2]).value;
-            //-------- BEGIN JS native code block --------
-                filter.value = decodeURI(selectedValue)
-                filter.dispatchEvent(new Event("change"));
+   if ( selectedFilter) {
+      //-------- BEGIN JS native code block --------
+        filter.value = decodeURI(selectedFilter)
+        filter.dispatchEvent(new Event("change"));
 //-------- END JS native code block --------
-         }
-      }
+   }
+   if ( selectedSample) {
+      iframe.src =  server.value + (await func_SampleURL(  selectedSample));
    }
 /* implicit variables: */ 
 QB.end();
@@ -1091,14 +1100,22 @@ if (QB.halted()) { return; };
 /* implicit variables: */ 
    var filename = '';  /* STRING */ var path = '';  /* STRING */ var pname = '';  /* STRING */ var author = '';  /* STRING */ var desc = '';  /* STRING */ var categories = '';  /* STRING */ var ts = '';  /* STRING */ 
    ts = (QB.func_Str( QB.func_Timer()));
-   filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts="  +  ts;
+   if ( collection ==  "" ) {
+      filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts="  +  ts;
+   } else {
+      filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/collections/"  +  collection + ".txt?ts="  +  ts;
+   }
    await QB.sub_Open(filename, QB.INPUT, 1);
-   var ___v5924582 = 0; ___l535045: while (~(QB.func_EOF(  1))) { if (QB.halted()) { return; }___v5924582++;   if (___v5924582 % 100 == 0) { await QB.autoLimit(); }
-      var ___v4687001 = new Array( 5); await QB.sub_InputFromFile(1, ___v4687001);    path = ___v4687001[ 0];    pname = ___v4687001[ 1];    author = ___v4687001[ 2];    desc = ___v4687001[ 3];    categories = ___v4687001[ 4]; 
+   var ___v2981654 = 0; ___l4687001: while (~(QB.func_EOF(  1))) { if (QB.halted()) { return; }___v2981654++;   if (___v2981654 % 100 == 0) { await QB.autoLimit(); }
+      var ___v6226967 = new Array( 5); await QB.sub_InputFromFile(1, ___v6226967);    path = ___v6226967[ 0];    pname = ___v6226967[ 1];    author = ___v6226967[ 2];    desc = ___v6226967[ 3];    categories = ___v6226967[ 4]; 
       var li = {};  /* OBJECT */ var a = {};  /* OBJECT */ 
       li = (await Dom.func_Create( "li" ,    slist));
       a = (await Dom.func_Create( "a" ,    li,    pname));
-      a.href = "#src="  +  path;
+      if ( collection ==  "" ) {
+         a.href = "#src="  +  path;
+      } else {
+         a.href = "#collection="  +  collection + "&src="  +  path;
+      }
       a.samplePath =  path;
       a.categories =  categories;
       li.sortName =  pname;
@@ -1108,7 +1125,18 @@ if (QB.halted()) { return; };
       await sub_MapCategories(  categories,    li);
    }
    QB.sub_Close(1);
-   QB.sub_Kill( "/raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/samples.txt?ts="  +  ts);
+   QB.sub_Kill(  filename);
+}
+async function func_SampleURL(filename/*STRING*/) {
+if (QB.halted()) { return; }; 
+var SampleURL = null;
+/* implicit variables: */ 
+   if ( collection ==  "" ) {
+      SampleURL =  BASE_URL + "samples/"  +  filename;
+   } else {
+      SampleURL =  BASE_URL + "collections/"  +  collection + "/"  +  filename;
+   }
+return SampleURL;
 }
 async function sub_OnResize() {
 if (QB.halted()) { return; }; 
@@ -1119,7 +1147,7 @@ if (QB.halted()) { return; };
 async function sub_OnClickSample(event/*OBJECT*/) {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
-   iframe.src =  server.value +  BASE_URL +  event.target.samplePath;
+   iframe.src =  server.value + (await func_SampleURL(  event.target.samplePath));
    lastSelected =  event.target.samplePath;
 }
 async function sub_OnChangeServer(event/*OBJECT*/) {
@@ -1128,7 +1156,7 @@ if (QB.halted()) { return; };
    var url = '';  /* STRING */ 
    url =  server.value;
    if ( lastSelected) {
-      url =  url +  BASE_URL +  lastSelected;
+      url =  url + (await func_SampleURL(  lastSelected));
    }
    iframe.src =  url;
 }
@@ -1142,16 +1170,20 @@ if (QB.halted()) { return; };
       return;
    }
    await sub_SetVisible(  0);
+   var c = '';  /* STRING */ 
+   if ( collection) {
+      c = "collection="  +  collection + "&";
+   }
    var o = {};  /* OBJECT */ 
    if ( opt.ftype ==  "author" ) {
-      location.hash = "author="  +  opt.value;
+      location.hash =  c + "author="  +  opt.value;
       o = QB.arrayValue(amap, [ opt.value]).value;
    } else {
-      location.hash = "category="  +  opt.value;
+      location.hash =  c + "category="  +  opt.value;
       o = QB.arrayValue(cmap, [ opt.value]).value;
    }
    var i = 0;  /* INTEGER */ 
-   var ___v6226967 = 0; ___l2981654: for ( i=  0; (1 > 0) ? ( i <=  o.length -  1) : ( i >=  o.length -  1);  i+=1) { if (QB.halted()) { return; } ___v6226967++;   if (___v6226967 % 100 == 0) { await QB.autoLimit(); }
+   var ___v2637929 = 0; ___l6478212: for ( i=  0; (1 > 0) ? ( i <=  o.length -  1) : ( i >=  o.length -  1);  i+=1) { if (QB.halted()) { return; } ___v2637929++;   if (___v2637929 % 100 == 0) { await QB.autoLimit(); }
       o[i].style.display = "list-item";
    } 
 }
@@ -1192,7 +1224,7 @@ if (QB.halted()) { return; };
    var aarray = QB.initArray([{l:0,u: 0}], '');  /* STRING */ 
    await String.sub_Split(  authors,   "," ,   aarray);
    var ai = 0;  /* INTEGER */ 
-   var ___v2637929 = 0; ___l6478212: for ( ai=  1; (1 > 0) ? ( ai <= (QB.func_UBound(  aarray))) : ( ai >= (QB.func_UBound(  aarray)));  ai+=1) { if (QB.halted()) { return; } ___v2637929++;   if (___v2637929 % 100 == 0) { await QB.autoLimit(); }
+   var ___v8298016 = 0; ___l2793421: for ( ai=  1; (1 > 0) ? ( ai <= (QB.func_UBound(  aarray))) : ( ai >= (QB.func_UBound(  aarray)));  ai+=1) { if (QB.halted()) { return; } ___v8298016++;   if (___v8298016 % 100 == 0) { await QB.autoLimit(); }
       var author = '';  /* STRING */ 
       author = (QB.func__Trim( QB.arrayValue(aarray, [ ai]).value));
       var o = {};  /* OBJECT */ 
@@ -1205,10 +1237,10 @@ if (QB.halted()) { return; };
 //-------- END JS native code block --------
       QB.arrayValue(amap, [ author]).value =  o;
       var found = 0;  /* INTEGER */ var i = 0;  /* INTEGER */ 
-      var ___v8298016 = 0; ___l2793421: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v8298016++;   if (___v8298016 % 100 == 0) { await QB.autoLimit(); }
+      var ___v5891630 = 0; ___l8246021: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v5891630++;   if (___v5891630 % 100 == 0) { await QB.autoLimit(); }
          if (QB.arrayValue(alist, [ i]).value  ==   author) {
             found = Math.round(  - 1 );
-            break ___l2793421;
+            break ___l8246021;
          }
       } 
       if (~ found) {
@@ -1225,7 +1257,7 @@ if (QB.halted()) { return; };
    var carray = QB.initArray([{l:0,u: 0}], '');  /* STRING */ 
    await String.sub_Split(  categories,   "," ,   carray);
    var ci = 0;  /* INTEGER */ 
-   var ___v5891630 = 0; ___l8246021: for ( ci=  1; (1 > 0) ? ( ci <= (QB.func_UBound(  carray))) : ( ci >= (QB.func_UBound(  carray)));  ci+=1) { if (QB.halted()) { return; } ___v5891630++;   if (___v5891630 % 100 == 0) { await QB.autoLimit(); }
+   var ___v9109643 = 0; ___l9860932: for ( ci=  1; (1 > 0) ? ( ci <= (QB.func_UBound(  carray))) : ( ci >= (QB.func_UBound(  carray)));  ci+=1) { if (QB.halted()) { return; } ___v9109643++;   if (___v9109643 % 100 == 0) { await QB.autoLimit(); }
       var category = '';  /* STRING */ 
       category = (QB.func__Trim( QB.arrayValue(carray, [ ci]).value));
       var o = {};  /* OBJECT */ 
@@ -1238,10 +1270,10 @@ if (QB.halted()) { return; };
 //-------- END JS native code block --------
       QB.arrayValue(cmap, [ category]).value =  o;
       var found = 0;  /* INTEGER */ var i = 0;  /* INTEGER */ 
-      var ___v9109643 = 0; ___l9860932: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v9109643++;   if (___v9109643 % 100 == 0) { await QB.autoLimit(); }
+      var ___v6951155 = 0; ___l2268660: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v6951155++;   if (___v6951155 % 100 == 0) { await QB.autoLimit(); }
          if (QB.arrayValue(clist, [ i]).value  ==   category) {
             found = Math.round(  - 1 );
-            break ___l9860932;
+            break ___l2268660;
          }
       } 
       if (~ found) {
@@ -1260,7 +1292,7 @@ if (QB.halted()) { return; };
         array = [];
 //-------- END JS native code block --------
    var i = 0;  /* INTEGER */ 
-   var ___v6951155 = 0; ___l2268660: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  qbarray))) : ( i >= (QB.func_UBound(  qbarray)));  i+=1) { if (QB.halted()) { return; } ___v6951155++;   if (___v6951155 % 100 == 0) { await QB.autoLimit(); }
+   var ___v2439314 = 0; ___l9800032: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  qbarray))) : ( i >= (QB.func_UBound(  qbarray)));  i+=1) { if (QB.halted()) { return; } ___v2439314++;   if (___v2439314 % 100 == 0) { await QB.autoLimit(); }
       var o = {};  /* OBJECT */ 
       o = QB.arrayValue(qbarray, [ i]).value;
       //-------- BEGIN JS native code block --------
@@ -1272,7 +1304,7 @@ if (QB.halted()) { return; };
             return a.toLowerCase().localeCompare(b.toLowerCase());
         });
 //-------- END JS native code block --------
-   var ___v2439314 = 0; ___l9800032: for ( i=  0; (1 > 0) ? ( i <=  array.length -  1) : ( i >=  array.length -  1);  i+=1) { if (QB.halted()) { return; } ___v2439314++;   if (___v2439314 % 100 == 0) { await QB.autoLimit(); }
+   var ___v1063697 = 0; ___l5338731: for ( i=  0; (1 > 0) ? ( i <=  array.length -  1) : ( i >=  array.length -  1);  i+=1) { if (QB.halted()) { return; } ___v1063697++;   if (___v1063697 % 100 == 0) { await QB.autoLimit(); }
       QB.arrayValue(qbarray, [ i + 1]).value =  array[i];
    } 
 }
@@ -1306,4 +1338,5 @@ if (QB.halted()) { return; };
     window.dispatchEvent(new Event("resize"));
 //-------- END JS native code block --------
 }
+
 }
