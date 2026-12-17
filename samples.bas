@@ -116,6 +116,10 @@ opt = Dom.Create("option", server, "Production (qbjs.org)")
 opt.value = "https://qbjs.org"
 opt = Dom.Create("option", server, "Development (github.io)")
 opt.value = "https://boxgaming.github.io/qbjs/"
+If InStr(document.location.host, "localhost") Then
+    opt = Dom.Create("option", server, "Local")
+    opt.value = "http://localhost:8080/index.html"
+End If
 
 Dim Shared iframe As Object
 iframe = Dom.Create("iframe", rpanel)
