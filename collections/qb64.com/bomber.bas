@@ -38,17 +38,17 @@ DO
                 CALL ShowGridItem(x, y, 0)
             NEXT y: NEXT x
             COLOR 15, 4: BEEP
-            LOCATE 5, 58: PRINT "ษอออออออออออออออออป";
-            LOCATE 6, 58: PRINT "บ                 บ";
-            LOCATE 7, 58: PRINT "บ     Bummer!     บ";
-            LOCATE 8, 58: PRINT "บ                 บ";
-            LOCATE 9, 58: PRINT "บ    You Lost.    บ";
-            LOCATE 10, 58: PRINT "บ                 บ";
-            LOCATE 11, 58: PRINT "บ   Press a key   บ";
-            LOCATE 12, 58: PRINT "บ    to begin     บ";
-            LOCATE 13, 58: PRINT "บ   a new game.   บ";
-            LOCATE 14, 58: PRINT "บ                 บ";
-            LOCATE 15, 58: PRINT "ศอออออออออออออออออผ";
+            LOCATE 5, 58: PRINT "โ•”โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•—";
+            LOCATE 6, 58: PRINT "โ•‘                 โ•‘";
+            LOCATE 7, 58: PRINT "โ•‘     Bummer!     โ•‘";
+            LOCATE 8, 58: PRINT "โ•‘                 โ•‘";
+            LOCATE 9, 58: PRINT "โ•‘    You Lost.    โ•‘";
+            LOCATE 10, 58: PRINT "โ•‘                 โ•‘";
+            LOCATE 11, 58: PRINT "โ•‘   Press a key   โ•‘";
+            LOCATE 12, 58: PRINT "โ•‘    to begin     โ•‘";
+            LOCATE 13, 58: PRINT "โ•‘   a new game.   โ•‘";
+            LOCATE 14, 58: PRINT "โ•‘                 โ•‘";
+            LOCATE 15, 58: PRINT "โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•";
             DO: LOOP UNTIL INKEY$ <> ""
             CALL InitializeGame
             x = 1: y = 1: CALL ShowGridItem(x, y, 1)
@@ -62,17 +62,17 @@ DO
             END IF
             IF OpenX = 88 THEN
                 COLOR 15, 1: BEEP
-                LOCATE 5, 58: PRINT "ษอออออออออออออออออป";
-                LOCATE 6, 58: PRINT "บ                 บ";
-                LOCATE 7, 58: PRINT "บ   Excellent!    บ";
-                LOCATE 8, 58: PRINT "บ                 บ";
-                LOCATE 9, 58: PRINT "บ    You Won.     บ";
-                LOCATE 10, 58: PRINT "บ                 บ";
-                LOCATE 11, 58: PRINT "บ   Press a key   บ";
-                LOCATE 12, 58: PRINT "บ    to begin     บ";
-                LOCATE 13, 58: PRINT "บ   a new game.   บ";
-                LOCATE 14, 58: PRINT "บ                 บ";
-                LOCATE 15, 58: PRINT "ศอออออออออออออออออผ";
+                LOCATE 5, 58: PRINT "โ•”โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•—";
+                LOCATE 6, 58: PRINT "โ•‘                 โ•‘";
+                LOCATE 7, 58: PRINT "โ•‘   Excellent!    โ•‘";
+                LOCATE 8, 58: PRINT "โ•‘                 โ•‘";
+                LOCATE 9, 58: PRINT "โ•‘    You Won.     โ•‘";
+                LOCATE 10, 58: PRINT "โ•‘                 โ•‘";
+                LOCATE 11, 58: PRINT "โ•‘   Press a key   โ•‘";
+                LOCATE 12, 58: PRINT "โ•‘    to begin     โ•‘";
+                LOCATE 13, 58: PRINT "โ•‘   a new game.   โ•‘";
+                LOCATE 14, 58: PRINT "โ•‘                 โ•‘";
+                LOCATE 15, 58: PRINT "โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•โ•";
                 DO: LOOP UNTIL INKEY$ <> ""
                 CALL InitializeGame
                 x = 1: y = 1: CALL ShowGridItem(x, y, 1)
@@ -121,13 +121,13 @@ SUB InitializeGame
 COLOR 7, 0: CLS
 COLOR 10: LOCATE 1, 23: PRINT "M A D   B O M B E R"
 COLOR 8, 3
-LOCATE 2, 10: PRINT " ษอออัอออัอออัอออัอออัอออัอออัอออัอออัอออป ";
+LOCATE 2, 10: PRINT " โ•”โ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•คโ•โ•โ•โ•— ";
 FOR x = 3 TO 19 STEP 2
-LOCATE x, 10: PRINT " บ   ณ   ณ   ณ   ณ   ณ   ณ   ณ   ณ   ณ   บ ";
-LOCATE x + 1, 10: PRINT " วฤฤฤลฤฤฤลฤฤฤลฤฤฤลฤฤฤลฤฤฤลฤฤฤลฤฤฤลฤฤฤลฤฤฤถ ";
+LOCATE x, 10: PRINT " โ•‘   โ”   โ”   โ”   โ”   โ”   โ”   โ”   โ”   โ”   โ•‘ ";
+LOCATE x + 1, 10: PRINT " โ•โ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ”ผโ”€โ”€โ”€โ•ข ";
 NEXT x
-LOCATE 21, 10: PRINT " บ   ณ   ณ   ณ   ณ   ณ   ณ   ณ   ณ   ณ   บ ";
-LOCATE 22, 10: PRINT " ศอออฯอออฯอออฯอออฯอออฯอออฯอออฯอออฯอออฯอออผ ";
+LOCATE 21, 10: PRINT " โ•‘   โ”   โ”   โ”   โ”   โ”   โ”   โ”   โ”   โ”   โ•‘ ";
+LOCATE 22, 10: PRINT " โ•โ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ•งโ•โ•โ•โ• ";
 
 FOR x = 0 TO 11: FOR y = 0 TO 11: Grid(x, y) = 0: NEXT y: NEXT x
 FOR Bomb = 1 TO 12
@@ -173,7 +173,7 @@ SUB ShowGridItem (x, y, mode)
     SELECT CASE Show(x, y)
     CASE 0
         LOCATE (y - 1) * 2 + 3, (x - 1) * 4 + 12
-        PRINT "ฑฑฑ";
+        PRINT "โ–’โ–’โ–’";
     CASE 1
         LOCATE (y - 1) * 2 + 3, (x - 1) * 4 + 12
         IF Grid(x, y) = 9 THEN

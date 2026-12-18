@@ -5,12 +5,12 @@ DECLARE SUB CentrarTexto (t$, y%)
 menu:
 COLOR 10, 0
 CLS
-CentrarTexto "ÛÛÛÛÛÛ»           ÛÛÛÛÛÛÛ» ÛÛ» ÛÛ»", 2
-CentrarTexto "ÛÛÉÍÍÛÛ» ÛÛ»  ÛÛ» ÛÛÉÍÍÍÍ¼ ÛÛº ÛÛº", 3
-CentrarTexto "ÛÛÛÛÛÛÉ¼ ÛÛº  ÛÛº ÛÛÛÛÛÛÛ» ÛÛÛÛÛÛº", 4
-CentrarTexto "ÛÛÉÍÍÛÛ» ÛÛº  ÛÛº ÈÍÍÍÍÛÛº ÛÛÉ ÛÛº", 5
-CentrarTexto "ÛÛÛÛÛÛÉ¼ ÛÛÛÛÛÛÛº ÛÛÛÛÛÛÛº ÛÛº ÛÛº", 6
-CentrarTexto "ÈÍÍÍÍÍ¼  ÈÍÍÍÍÍÍ¼ ÈÍÍÍÍÍÍ¼ ÈÍ¼ ÈÍ¼", 7
+CentrarTexto "â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•—           â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•— â–ˆâ–ˆâ•— â–ˆâ–ˆâ•—", 2
+CentrarTexto "â–ˆâ–ˆâ•”â•â•â–ˆâ–ˆâ•— â–ˆâ–ˆâ•—  â–ˆâ–ˆâ•— â–ˆâ–ˆâ•”â•â•â•â•â• â–ˆâ–ˆâ•‘ â–ˆâ–ˆâ•‘", 3
+CentrarTexto "â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•”â• â–ˆâ–ˆâ•‘  â–ˆâ–ˆâ•‘ â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•— â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•‘", 4
+CentrarTexto "â–ˆâ–ˆâ•”â•â•â–ˆâ–ˆâ•— â–ˆâ–ˆâ•‘  â–ˆâ–ˆâ•‘ â•šâ•â•â•â•â–ˆâ–ˆâ•‘ â–ˆâ–ˆâ•” â–ˆâ–ˆâ•‘", 5
+CentrarTexto "â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•”â• â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•‘ â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ•‘ â–ˆâ–ˆâ•‘ â–ˆâ–ˆâ•‘", 6
+CentrarTexto "â•šâ•â•â•â•â•â•  â•šâ•â•â•â•â•â•â• â•šâ•â•â•â•â•â•â• â•šâ•â• â•šâ•â•", 7
 COLOR 30
 CentrarTexto "BOMBER - BOMBER - BOMBER - BOMBER", 8
 COLOR 9
@@ -169,27 +169,27 @@ IF we = 16 THEN
 COLOR 4, 0
 CLS
 COLOR 15
-CentrarTexto "È=XO", 10
+CentrarTexto "â•š=XO", 10
 COLOR 4
 CentrarTexto "*", 14
 COLOR 10
 LOCATE 23, 45
-PRINT ""
+PRINT "â˜º"
 LOCATE 23, 46
-PRINT ""
+PRINT "â˜º"
 LOCATE 23, 33
-PRINT ""
+PRINT "â˜º"
 LOCATE 23, 34
-PRINT ""
+PRINT "â˜º"
 COLOR 9
-CentrarTexto "ÉÍÍÍÍÍÍ»", 16
-CentrarTexto "ºÍşÍşÍşº", 17
-CentrarTexto "ºşÍşÍşÍº", 18
-CentrarTexto "ºÍşÍşÍşº", 19
-CentrarTexto "ºşÍşÍşÍº", 20
-CentrarTexto "ºÍşÍşÍşº", 21
-CentrarTexto "ºşÍşÍşÍº", 22
-CentrarTexto "ºÍşÍÛÍşº", 23
+CentrarTexto "â•”â•â•â•â•â•â•â•—", 16
+CentrarTexto "â•‘â•â– â•â– â•â– â•‘", 17
+CentrarTexto "â•‘â– â•â– â•â– â•â•‘", 18
+CentrarTexto "â•‘â•â– â•â– â•â– â•‘", 19
+CentrarTexto "â•‘â– â•â– â•â– â•â•‘", 20
+CentrarTexto "â•‘â•â– â•â– â•â– â•‘", 21
+CentrarTexto "â•‘â– â•â– â•â– â•â•‘", 22
+CentrarTexto "â•‘â•â– â•â–ˆâ•â– â•‘", 23
 COLOR 28
 CentrarTexto "Congratulations!", 1
 COLOR 2
@@ -266,7 +266,7 @@ IF columna = 78 THEN
 columna = 1
 END IF
 LOCATE linea, columna
-PRINT "È=XO"
+PRINT "â•š=XO"
 BEEP
 
 FOR i = 1 TO ac
@@ -282,15 +282,15 @@ END IF
 IF x = 1 THEN
 COLOR x
 LOCATE 23, z
-PRINT ""
+PRINT "â˜º"
 LOCATE 23, zy
-PRINT ""
+PRINT "â˜º"
 LOCATE 23, zu
-PRINT ""
+PRINT "â˜º"
 LOCATE 23, zi
-PRINT ""
+PRINT "â˜º"
 LOCATE 23, zo
-PRINT ""
+PRINT "â˜º"
 END IF
 
 SELECT CASE INKEY$
@@ -323,7 +323,7 @@ END IF
 
 COLOR we
 LOCATE 23, mn
-PRINT ""
+PRINT "â˜ºâ˜ºâ˜º"
 
 IF mn = 0 THEN
 mn = mn + 1
