@@ -67,6 +67,7 @@ Dim Shared filter As Object
 filter = Dom.Create("select", header)
 filter.style.marginTop = "5px"
 filter.style.marginBottom = "5px"
+filter.style.maxWidth = "160px"
 Dom.Event filter, "change", @OnChangeFilter
 Dim As Object opt, grpc, grpa
 opt = Dom.Create("option", filter, "Filter - Show All")
@@ -117,6 +118,7 @@ opt.value = "https://qbjs.org"
 opt = Dom.Create("option", server, "Development (github.io)")
 opt.value = "https://boxgaming.github.io/qbjs/"
 If InStr(document.location.host, "localhost") Then
+    baseImgUrl = ""
     opt = Dom.Create("option", server, "Local")
     opt.value = "http://localhost:8080/index.html"
 End If

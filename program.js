@@ -14,41 +14,41 @@ if (QB.halted()) { return; };
 var Await = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return await fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
-   //-------- END JS native code block --------
+    return await fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
+//-------- END JS native code block --------
 return Await;
 }
 async function sub_Await(fn/*SINGLE*/,thisArg/*SINGLE*/) {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       await fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
-   //-------- END JS native code block --------
+    await fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
+//-------- END JS native code block --------
 }
 async function func_Call(fn/*SINGLE*/,thisArg/*SINGLE*/) {
 if (QB.halted()) { return; }; 
 var Call = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
-   //-------- END JS native code block --------
+    return fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
+//-------- END JS native code block --------
 return Call;
 }
 async function sub_Call(fn/*SINGLE*/,thisArg/*SINGLE*/) {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
-   //-------- END JS native code block --------
+    fn.apply(thisArg, Array.prototype.slice.call(arguments, 2));
+//-------- END JS native code block --------
 }
 async function func_Construct(className/*SINGLE*/,thisArg/*SINGLE*/) {
 if (QB.halted()) { return; }; 
 var Construct = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       if (thisArg == undefined) { thisArg = globalThis; }
-       return Reflect.construct(thisArg[className], Array.prototype.slice.call(arguments, 2));
-   //-------- END JS native code block --------
+    if (thisArg == undefined) { thisArg = globalThis; }
+    return Reflect.construct(thisArg[className], Array.prototype.slice.call(arguments, 2));
+//-------- END JS native code block --------
 return Construct;
 }
 async function func_TypeOf(o/*SINGLE*/) {
@@ -56,8 +56,8 @@ if (QB.halted()) { return; };
 var TypeOf = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return typeof o;
-   //-------- END JS native code block --------
+    return typeof o;
+//-------- END JS native code block --------
 return TypeOf;
 }
 async function func_IsRunning() {
@@ -65,24 +65,24 @@ if (QB.halted()) { return; };
 var IsRunning = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return QB.toBoolean(QB.running());
-   //-------- END JS native code block --------
+    return QB.toBoolean(QB.running());
+//-------- END JS native code block --------
 return IsRunning;
 }
 async function sub_SetTimeout(fnCallback/*SUB*/,millis/*INTEGER*/) {
 if (QB.halted()) { return; }; millis = Math.round(millis); 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-           setTimeout(fnCallback, millis);
-   //-------- END JS native code block --------
+        setTimeout(fnCallback, millis);
+//-------- END JS native code block --------
 }
 async function func_TimeInMillis() {
 if (QB.halted()) { return; }; 
 var TimeInMillis = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return Date.now();
-   //-------- END JS native code block --------
+    return Date.now();
+//-------- END JS native code block --------
 return TimeInMillis;
 }
 async function func_ToInteger(value/*SINGLE*/) {
@@ -90,12 +90,12 @@ if (QB.halted()) { return; };
 var ToInteger = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       var result = parseInt(value);
-       if (isNaN(result)) {
-           result = 0;
-       }
-       return result;
-   //-------- END JS native code block --------
+    var result = parseInt(value);
+    if (isNaN(result)) {
+        result = 0;
+    }
+    return result;
+//-------- END JS native code block --------
 return ToInteger;
 }
 async function func_ToFloat(value/*SINGLE*/) {
@@ -103,12 +103,12 @@ if (QB.halted()) { return; };
 var ToFloat = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       var result = parseFloat(value);
-       if (isNaN(result)) {
-           result = 0;
-       }
-       return result;
-   //-------- END JS native code block --------
+    var result = parseFloat(value);
+    if (isNaN(result)) {
+        result = 0;
+    }
+    return result;
+//-------- END JS native code block --------
 return ToFloat;
 }
 async function func_ToBoolean(value/*SINGLE*/) {
@@ -116,8 +116,8 @@ if (QB.halted()) { return; };
 var ToBoolean = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return value ? -1 : 0;
-   //-------- END JS native code block --------
+    return value ? -1 : 0;
+//-------- END JS native code block --------
 return ToBoolean;
 }
 async function func_ToString(value/*SINGLE*/) {
@@ -125,18 +125,9 @@ if (QB.halted()) { return; };
 var ToString = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return `${value}`;
-   //-------- END JS native code block --------
+    return `${value}`;
+//-------- END JS native code block --------
 return ToString;
-}
-async function func_GlobalThis() {
-if (QB.halted()) { return; }; 
-var GlobalThis = null;
-/* implicit variables: */ 
-   //-------- BEGIN JS native code block --------
-       return globalThis;
-   //-------- END JS native code block --------
-return GlobalThis;
 }
 return {
 sub_Await: sub_Await,
@@ -152,7 +143,6 @@ func_ToFloat: func_ToFloat,
 func_ToInteger: func_ToInteger,
 func_ToBoolean: func_ToBoolean,
 func_ToString: func_ToString,
-func_GlobalThis: func_GlobalThis,
 };
 }
 async function __qblib_lib_lang_array_bas() {
@@ -170,8 +160,8 @@ if (QB.halted()) { return; }; index = Math.round(index);
 var At = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a.at(index);
-   //-------- END JS native code block --------
+    return a.at(index);
+//-------- END JS native code block --------
 return At;
 }
 async function sub_Clear(a/*OBJECT*/) {
@@ -184,15 +174,15 @@ if (QB.halted()) { return; };
 var Concat = null;
 /* implicit variables: */ var a2 = 0;  /* SINGLE */ var a2 = QB.initArray([{l:0,u: 10}], 0);  /* SINGLE */ 
    var i = 0;  /* INTEGER */ var j = 0;  /* INTEGER */ var isArray = 0;  /* INTEGER */ 
-   var ___v0000000173 = 0; ___l0000000172: for ( j=  1; (1 > 0) ? ( j <=  arguments.length -  1) : ( j >=  arguments.length -  1);  j+=1) { if (QB.halted()) { return; } ___v0000000173++;   if (___v0000000173 % 100 == 0) { await QB.autoLimit(); }
+   var ___v5334240 = 0; ___l7055475: for ( j=  1; (1 > 0) ? ( j <=  arguments.length -  1) : ( j >=  arguments.length -  1);  j+=1) { if (QB.halted()) { return; } ___v5334240++;   if (___v5334240 % 100 == 0) { await QB.autoLimit(); }
       a2 =  arguments[j];
       if ((await func_IsJSArray(  a2)) ) {
          //-------- BEGIN JS native code block --------
-                     a = a.concat(a2);
-         //-------- END JS native code block --------
+            a = a.concat(a2);
+//-------- END JS native code block --------
       } else if ( a2._dimensions) {
          var i = 0;  /* INTEGER */ 
-         var ___v0000000175 = 0; ___l0000000174: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  a2))) : ( i >= (QB.func_UBound(  a2)));  i+=1) { if (QB.halted()) { return; } ___v0000000175++;   if (___v0000000175 % 100 == 0) { await QB.autoLimit(); }
+         var ___v2895625 = 0; ___l5795186: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  a2))) : ( i >= (QB.func_UBound(  a2)));  i+=1) { if (QB.halted()) { return; } ___v2895625++;   if (___v2895625 % 100 == 0) { await QB.autoLimit(); }
             await sub_Push(  a,   QB.arrayValue(a2, [ i]).value);
          } 
       } else {
@@ -209,7 +199,7 @@ var Create = null;
    var i = 0;  /* INTEGER */ 
    var a = {};  /* OBJECT */ 
    a =  [];
-   var ___v0000000177 = 0; ___l0000000176: for ( i=  0; (1 > 0) ? ( i <=  arguments.length - 1) : ( i >=  arguments.length - 1);  i+=1) { if (QB.halted()) { return; } ___v0000000177++;   if (___v0000000177 % 100 == 0) { await QB.autoLimit(); }
+   var ___v7747401 = 0; ___l3019480: for ( i=  0; (1 > 0) ? ( i <=  arguments.length - 1) : ( i >=  arguments.length - 1);  i+=1) { if (QB.halted()) { return; } ___v7747401++;   if (___v7747401 % 100 == 0) { await QB.autoLimit(); }
       a2 =  arguments[i];;
       a = (await func_Concat(  a,    a2));
    } 
@@ -222,8 +212,8 @@ var Every = null;
 /* implicit variables: */ 
    fn = (await func_PrepareCallback(  fn));
    //-------- BEGIN JS native code block --------
-       return QB.toBoolean(a.every(fn));    
-   //-------- END JS native code block --------
+    return QB.toBoolean(a.every(fn));    
+//-------- END JS native code block --------
 return Every;
 }
 async function func_Fill(a/*OBJECT*/,value/*SINGLE*/,start/*SINGLE*/,end/*SINGLE*/) {
@@ -231,8 +221,8 @@ if (QB.halted()) { return; };
 var Fill = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a.fill(value, start, end);
-   //-------- END JS native code block --------
+    return a.fill(value, start, end);
+//-------- END JS native code block --------
 return Fill;
 }
 async function func_Filter(a/*OBJECT*/,fn/*FUNCTION*/) {
@@ -241,8 +231,8 @@ var Filter = null;
 /* implicit variables: */ 
    fn = (await func_PrepareCallback(  fn));
    //-------- BEGIN JS native code block --------
-       return a.filter(fn);
-   //-------- END JS native code block --------
+    return a.filter(fn);
+//-------- END JS native code block --------
 return Filter;
 }
 async function func_IndexOf(a/*OBJECT*/,searchElement/*SINGLE*/,fromIndex/*SINGLE*/) {
@@ -250,8 +240,8 @@ if (QB.halted()) { return; };
 var IndexOf = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a.indexOf(searchElement, fromIndex);
-   //-------- END JS native code block --------
+    return a.indexOf(searchElement, fromIndex);
+//-------- END JS native code block --------
 return IndexOf;
 }
 async function func_IsJSArray(a/*SINGLE*/) {
@@ -259,8 +249,8 @@ if (QB.halted()) { return; };
 var IsJSArray = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return QB.toBoolean(Array.isArray(a));
-   //-------- END JS native code block --------
+    return QB.toBoolean(Array.isArray(a));
+//-------- END JS native code block --------
 return IsJSArray;
 }
 async function func_IsQBArray(a/*SINGLE*/) {
@@ -278,17 +268,17 @@ async function sub_Insert(a/*OBJECT*/,index/*INTEGER*/) {
 if (QB.halted()) { return; }; index = Math.round(index); 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       var values = Array.from(arguments).slice(2);
-       a.splice(index, 0, values);
-   //-------- END JS native code block --------
+    var values = Array.from(arguments).slice(2);
+    a.splice(index, 0, values);
+//-------- END JS native code block --------
 }
 async function func_Item(a/*OBJECT*/,index/*INTEGER*/) {
 if (QB.halted()) { return; }; index = Math.round(index); 
 var Item = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a[index];
-   //-------- END JS native code block --------
+    return a[index];
+//-------- END JS native code block --------
 return Item;
 }
 async function func_Join(a/*OBJECT*/,separator/*SINGLE*/) {
@@ -296,8 +286,8 @@ if (QB.halted()) { return; };
 var Join = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a.join(separator);
-   //-------- END JS native code block --------
+    return a.join(separator);
+//-------- END JS native code block --------
 return Join;
 }
 async function func_LastIndexOf(a/*OBJECT*/,searchElement/*SINGLE*/,fromIndex/*SINGLE*/) {
@@ -305,9 +295,9 @@ if (QB.halted()) { return; };
 var LastIndexOf = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       if (fromIndex == undefined) { fromIndex = a.length; }
-       return a.lastIndexOf(searchElement, fromIndex);
-   //-------- END JS native code block --------
+    if (fromIndex == undefined) { fromIndex = a.length; }
+    return a.lastIndexOf(searchElement, fromIndex);
+//-------- END JS native code block --------
 return LastIndexOf;
 }
 async function func_Length(a/*OBJECT*/) {
@@ -325,18 +315,18 @@ if (QB.halted()) { return; };
 var Pop = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a.pop();
-   //-------- END JS native code block --------
+    return a.pop();
+//-------- END JS native code block --------
 return Pop;
 }
 async function sub_Push(a/*OBJECT*/) {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    var i = 0;  /* INTEGER */ 
-   var ___v0000000179 = 0; ___l0000000178: for ( i=  1; (1 > 0) ? ( i <=  arguments.length -  1) : ( i >=  arguments.length -  1);  i+=1) { if (QB.halted()) { return; } ___v0000000179++;   if (___v0000000179 % 100 == 0) { await QB.autoLimit(); }
+   var ___v7607236 = 0; ___l140176: for ( i=  1; (1 > 0) ? ( i <=  arguments.length -  1) : ( i >=  arguments.length -  1);  i+=1) { if (QB.halted()) { return; } ___v7607236++;   if (___v7607236 % 100 == 0) { await QB.autoLimit(); }
       //-------- BEGIN JS native code block --------
-              a.push(arguments[i]);
-      //-------- END JS native code block --------
+        a.push(arguments[i]);
+//-------- END JS native code block --------
    } 
 }
 async function func_Reduce(a/*OBJECT*/,fn/*FUNCTION*/,initialValue/*SINGLE*/) {
@@ -345,13 +335,13 @@ var Reduce = null;
 /* implicit variables: */ 
    fn = (await func_PrepareCallback(  fn));
    //-------- BEGIN JS native code block --------
-       if (initialValue == undefined) { 
-           return a.reduce(fn);
-       }
-       else {
-           return a.reduce(fn, initialValue);
-       }
-   //-------- END JS native code block --------
+    if (initialValue == undefined) { 
+        return a.reduce(fn);
+    }
+    else {
+        return a.reduce(fn, initialValue);
+    }
+//-------- END JS native code block --------
 return Reduce;
 }
 async function func_ReduceRight(a/*OBJECT*/,fn/*FUNCTION*/,initialValue/*SINGLE*/) {
@@ -360,13 +350,13 @@ var ReduceRight = null;
 /* implicit variables: */ 
    fn = (await func_PrepareCallback(  fn));
    //-------- BEGIN JS native code block --------
-       if (initialValue == undefined) { 
-           return a.reduceRight(fn);
-       }
-       else {
-           return a.reduceRight(fn, initialValue);
-       }
-   //-------- END JS native code block --------
+    if (initialValue == undefined) { 
+        return a.reduceRight(fn);
+    }
+    else {
+        return a.reduceRight(fn, initialValue);
+    }
+//-------- END JS native code block --------
 return ReduceRight;
 }
 async function sub_Remove(a/*OBJECT*/,start/*SINGLE*/,deleteCount/*SINGLE*/) {
@@ -376,23 +366,23 @@ if (QB.halted()) { return; };
       deleteCount =  1;
    }
    //-------- BEGIN JS native code block --------
-       a.splice(start, deleteCount);
-   //-------- END JS native code block --------
+    a.splice(start, deleteCount);
+//-------- END JS native code block --------
 }
 async function sub_Reverse(a/*OBJECT*/) {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       a.reverse();
-   //-------- END JS native code block --------
+    a.reverse();
+//-------- END JS native code block --------
 }
 async function func_Shift(a/*OBJECT*/) {
 if (QB.halted()) { return; }; 
 var Shift = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a.shift();
-   //-------- END JS native code block --------
+    return a.shift();
+//-------- END JS native code block --------
 return Shift;
 }
 async function func_Slice(a/*SINGLE*/,start/*SINGLE*/,end/*SINGLE*/) {
@@ -400,8 +390,8 @@ if (QB.halted()) { return; };
 var Slice = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return a.slice(start, end);
-   //-------- END JS native code block --------
+    return a.slice(start, end);
+//-------- END JS native code block --------
 return Slice;
 }
 async function sub_Sort(a/*OBJECT*/,sortFn/*FUNCTION*/) {
@@ -411,25 +401,25 @@ if (QB.halted()) { return; };
       sortFn = (await func_PrepareCallback(  sortFn));
    }
    //-------- BEGIN JS native code block --------
-       a.sort(sortFn);
-   //-------- END JS native code block --------
+    a.sort(sortFn);
+//-------- END JS native code block --------
 }
 async function sub_Splice(a/*OBJECT*/,index/*INTEGER*/,deleteCount/*SINGLE*/) {
 if (QB.halted()) { return; }; index = Math.round(index); 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       var values = Array.from(arguments).slice(3);
-       a.splice(index, deleteCount, values);
-   //-------- END JS native code block --------
+    var values = Array.from(arguments).slice(3);
+    a.splice(index, deleteCount, values);
+//-------- END JS native code block --------
 }
 async function sub_Unshift(a/*OBJECT*/) {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    var i = 0;  /* INTEGER */ 
-   var ___v000000017B = 0; ___l000000017A: for ( i=  arguments.length -  1; ( - 1 > 0) ? ( i <=  1) : ( i >=  1);  i+= - 1) { if (QB.halted()) { return; } ___v000000017B++;   if (___v000000017B % 100 == 0) { await QB.autoLimit(); }
+   var ___v7090379 = 0; ___l8144900: for ( i=  arguments.length -  1; ( - 1 > 0) ? ( i <=  1) : ( i >=  1);  i+= - 1) { if (QB.halted()) { return; } ___v7090379++;   if (___v7090379 % 100 == 0) { await QB.autoLimit(); }
       //-------- BEGIN JS native code block --------
-              a.unshift(arguments[i]);
-      //-------- END JS native code block --------
+        a.unshift(arguments[i]);
+//-------- END JS native code block --------
    } 
 }
 async function func_ToQBArray(a/*OBJECT*/) {
@@ -438,7 +428,7 @@ var ToQBArray = null;
 /* implicit variables: */ 
    var qbArray = QB.initArray([{l:0,u: a.length}], 0);  /* SINGLE */ 
    var i = 0;  /* INTEGER */ 
-   var ___v000000017D = 0; ___l000000017C: for ( i=  1; (1 > 0) ? ( i <=  a.length) : ( i >=  a.length);  i+=1) { if (QB.halted()) { return; } ___v000000017D++;   if (___v000000017D % 100 == 0) { await QB.autoLimit(); }
+   var ___v4140327 = 0; ___l453528: for ( i=  1; (1 > 0) ? ( i <=  a.length) : ( i >=  a.length);  i+=1) { if (QB.halted()) { return; } ___v4140327++;   if (___v4140327 % 100 == 0) { await QB.autoLimit(); }
       QB.arrayValue(qbArray, [ i]).value =  a[i - 1];
    } 
    ToQBArray =  qbArray;
@@ -449,23 +439,23 @@ if (QB.halted()) { return; };
 var PrepareCallback = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       var fs = fn.toString();
-       var pstart = fs.indexOf("(")
-       var pend = fs.indexOf(")")
-       var paramstr = fs.substring(pstart+1, pend-1);
-       var params = paramstr.split(",");
-       for (var i=0; i < params.length; i++) {
-           var idx = params[i].indexOf("/");
-           params[i] = params[i].substring(0, idx);
-       }
-       var bstart = fs.indexOf("{");
-       var bend = fs.lastIndexOf("}");
-       var body = fs.substring(bstart+1, bend-1);
-       if      (params.length == 1) { return new Function(params[0], body); }
-       else if (params.length == 2) { return new Function(params[0], params[1], body); }
-       else if (params.length == 3) { return new Function(params[0], params[1], params[2], body); }
-       else if (params.length == 4) { return new Function(params[0], params[1], params[2], params[3], body); }
-   //-------- END JS native code block --------
+    var fs = fn.toString();
+    var pstart = fs.indexOf("(")
+    var pend = fs.indexOf(")")
+    var paramstr = fs.substring(pstart+1, pend-1);
+    var params = paramstr.split(",");
+    for (var i=0; i < params.length; i++) {
+        var idx = params[i].indexOf("/");
+        params[i] = params[i].substring(0, idx);
+    }
+    var bstart = fs.indexOf("{");
+    var bend = fs.lastIndexOf("}");
+    var body = fs.substring(bstart+1, bend-1);
+    if      (params.length == 1) { return new Function(params[0], body); }
+    else if (params.length == 2) { return new Function(params[0], params[1], body); }
+    else if (params.length == 3) { return new Function(params[0], params[1], params[2], body); }
+    else if (params.length == 4) { return new Function(params[0], params[1], params[2], params[3], body); }
+//-------- END JS native code block --------
 return PrepareCallback;
 }
 return {
@@ -524,8 +514,8 @@ if (QB.halted()) { return; };
 var FormatUsing = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       return QB.formatUsing.apply(QB, arguments);
-   //-------- END JS native code block --------
+    return QB.formatUsing.apply(QB, arguments);
+//-------- END JS native code block --------
 return FormatUsing;
 }
 async function func_Includes(s/*STRING*/,searchStr/*STRING*/) {
@@ -543,16 +533,16 @@ var Match = null;
    s = (await Sys.func_ToString(  s));
    var jsresult = {};  /* OBJECT */ 
    //-------- BEGIN JS native code block --------
-           if (g == undefined) { g = 0; }
-           jsresult = [];
-           var matches = s.matchAll(new RegExp(regex, "g"));
-           for (m of matches) {
-               var value = null;
-               if (typeof g == "string") { value = m.groups[g]; }
-               else { value = m[g]; }
-               if (value) { jsresult.push(value); }
-           }
-   //-------- END JS native code block --------
+        if (g == undefined) { g = 0; }
+        jsresult = [];
+        var matches = s.matchAll(new RegExp(regex, "g"));
+        for (m of matches) {
+            var value = null;
+            if (typeof g == "string") { value = m.groups[g]; }
+            else { value = m[g]; }
+            if (value) { jsresult.push(value); }
+        }
+//-------- END JS native code block --------
    Match = (await JSArray.func_ToQBArray(  jsresult));
 return Match;
 }
@@ -622,7 +612,7 @@ if (QB.halted()) { return; }; regex = Math.round(regex);
    temp = (await func_Split(  s,    delimiter,    regex));
    var i = 0;  /* INTEGER */ 
    QB.resizeArray(result, [{l:0,u:(QB.func_UBound(  temp))}], 0, false);  /* SINGLE */ 
-   var ___v000000017F = 0; ___l000000017E: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  temp))) : ( i >= (QB.func_UBound(  temp)));  i+=1) { if (QB.halted()) { return; } ___v000000017F++;   if (___v000000017F % 100 == 0) { await QB.autoLimit(); }
+   var ___v7904800 = 0; ___l8626193: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  temp))) : ( i >= (QB.func_UBound(  temp)));  i+=1) { if (QB.halted()) { return; } ___v7904800++;   if (___v7904800 % 100 == 0) { await QB.autoLimit(); }
       QB.arrayValue(result, [ i]).value = QB.arrayValue(temp, [ i]).value;
    } 
 }
@@ -688,7 +678,7 @@ async function main() {
    var e = {};  /* OBJECT */ 
    if ( QB._domElements) {
       e = (await JSArray.func_Pop(  QB._domElements));
-      var ___v0000000181 = 0; ___l0000000180: while ( e) { if (QB.halted()) { return; }___v0000000181++;   if (___v0000000181 % 100 == 0) { await QB.autoLimit(); }
+      var ___v9619532 = 0; ___l3735362: while ( e) { if (QB.halted()) { return; }___v9619532++;   if (___v9619532 % 100 == 0) { await QB.autoLimit(); }
          await sub_Remove(  e);
          e = (await JSArray.func_Pop(  QB._domElements));
       }
@@ -697,7 +687,7 @@ async function main() {
    }
    if ( QB._domEvents) {
       e = (await JSArray.func_Pop(  QB._domEvents));
-      var ___v0000000183 = 0; ___l0000000182: while ( e) { if (QB.halted()) { return; }___v0000000183++;   if (___v0000000183 % 100 == 0) { await QB.autoLimit(); }
+      var ___v562369 = 0; ___l8714458: while ( e) { if (QB.halted()) { return; }___v562369++;   if (___v562369 % 100 == 0) { await QB.autoLimit(); }
          await SYS.sub_Call(  e.target.removeEventListener,    e.target,    e.eventType,    e.callbackFn);
          e = (await JSArray.func_Pop(  QB._domEvents));
       }
@@ -717,8 +707,8 @@ if (QB.halted()) { return; };
 var Confirm = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-           Confirm = QB.toBoolean(confirm(text));
-   //-------- END JS native code block --------
+        Confirm = QB.toBoolean(confirm(text));
+//-------- END JS native code block --------
 return Confirm;
 }
 async function sub_Add(e/*OBJECT*/,parent/*OBJECT*/,beforeElement/*OBJECT*/) {
@@ -774,19 +764,19 @@ async function sub_Event(target/*OBJECT*/,eventType/*STRING*/,callbackFn/*OBJECT
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-           if (typeof target == "string") {
-               target = document.getElementById(target);
-           }
-           var callbackWrapper = async function(event) {
-               var result = await callbackFn(event);
-               if (result == false) {
-                   event.preventDefault();
-               }
-               return result;
-           }
-           target.addEventListener(eventType, callbackWrapper);
-           QB._domEvents.push({ target: target, eventType: eventType, callbackFn: callbackWrapper});
-   //-------- END JS native code block --------
+        if (typeof target == "string") {
+            target = document.getElementById(target);
+        }
+        var callbackWrapper = async function(event) {
+            var result = await callbackFn(event);
+            if (result == false) {
+                event.preventDefault();
+            }
+            return result;
+        }
+        target.addEventListener(eventType, callbackWrapper);
+        QB._domEvents.push({ target: target, eventType: eventType, callbackFn: callbackWrapper});
+//-------- END JS native code block --------
 }
 async function func_Container() {
 if (QB.halted()) { return; }; 
@@ -800,8 +790,8 @@ if (QB.halted()) { return; };
 var Window = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-           return window;
-   //-------- END JS native code block --------
+        return window;
+//-------- END JS native code block --------
 return Window;
 }
 async function func_Document() {
@@ -809,8 +799,8 @@ if (QB.halted()) { return; };
 var Document = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-           return document;
-   //-------- END JS native code block --------
+        return document;
+//-------- END JS native code block --------
 return Document;
 }
 async function func_Get(eid/*STRING*/) {
@@ -867,8 +857,8 @@ if (QB.halted()) { return; }; imageId = Math.round(imageId);
 var GetImage = null;
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-           GetImage = QB.getImage(imageId);
-   //-------- END JS native code block --------
+        GetImage = QB.getImage(imageId);
+//-------- END JS native code block --------
 return GetImage;
 }
 async function sub_Remove(e/*OBJECT*/) {
@@ -938,39 +928,6 @@ if (QB.halted()) { return; };
 /* implicit variables: */ 
    await SYS.sub_Call(  window.requestAnimationFrame, undefined,    fnCallback);
 }
-async function sub_RequestPointerLock(e/*SINGLE*/) {
-if (QB.halted()) { return; }; 
-/* implicit variables: */ 
-   if ( e ==   undefined) {
-      e = (await func_GetImage(  0));
-   } else {
-      if ((await SYS.func_TypeOf(  e))  ==  "string" ) {
-         e = (await SYS.func_Call(  document.getElementById,   await func_Document(),    e));
-      }
-   }
-   await SYS.sub_Call(  e.requestPointerLock,    e);
-}
-async function sub_ExitPointerLock() {
-if (QB.halted()) { return; }; 
-/* implicit variables: */ 
-   await SYS.sub_Call(  document.exitPointerLock,   await func_Document());
-}
-async function func_HasPointerLock(e/*SINGLE*/) {
-if (QB.halted()) { return; }; 
-var HasPointerLock = null;
-/* implicit variables: */ 
-   if ( e ==   undefined) {
-      e = (await func_GetImage(  0));
-   } else {
-      if ((await SYS.func_TypeOf(  e))  ==  "string" ) {
-         e = (await SYS.func_Call(  document.getElementById,   await func_Document(),    e));
-      }
-   }
-   if ( document.pointerLockElement ==   e) {
-      HasPointerLock =  -  1;
-   }
-return HasPointerLock;
-}
 return {
 sub_Add: sub_Add,
 sub_Alert: sub_Alert,
@@ -998,9 +955,6 @@ sub_StopPropagation: sub_StopPropagation,
 sub_RequestAnimationFrame: sub_RequestAnimationFrame,
 func_Document: func_Document,
 func_Window: func_Window,
-sub_RequestPointerLock: sub_RequestPointerLock,
-sub_ExitPointerLock: sub_ExitPointerLock,
-func_HasPointerLock: func_HasPointerLock,
 };
 }
 var Dom = await __qblib_lib_web_dom_bas();
@@ -1026,7 +980,7 @@ QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y'
    if ( h) {
       var opts = QB.initArray([], '');  /* STRING */ var parts = QB.initArray([], '');  /* STRING */ 
       await String.sub_Split( (QB.func_Mid(  h,    2)) ,   "&" ,    opts);
-      var ___v0000000185 = 0; ___l0000000184: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  opts))) : ( i >= (QB.func_UBound(  opts)));  i+=1) { if (QB.halted()) { return; } ___v0000000185++;   if (___v0000000185 % 100 == 0) { await QB.autoLimit(); }
+      var ___v3640187 = 0; ___l9495566: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  opts))) : ( i >= (QB.func_UBound(  opts)));  i+=1) { if (QB.halted()) { return; } ___v3640187++;   if (___v3640187 % 100 == 0) { await QB.autoLimit(); }
          await String.sub_Split( QB.arrayValue(opts, [ i]).value ,   "=" ,    parts);
          if ((QB.func_UBound(  parts))  ==   2) {
             if (QB.arrayValue(parts, [ 1]).value  ==  "collection" ) {
@@ -1072,6 +1026,7 @@ QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y'
    filter = (await Dom.func_Create( "select" ,    header));
    filter.style.marginTop = "5px";
    filter.style.marginBottom = "5px";
+   filter.style.maxWidth = "160px";
    await Dom.sub_Event(  filter,   "change" ,    sub_OnChangeFilter);
    var opt = {};  /* OBJECT */ var grpc = {};  /* OBJECT */ var grpa = {};  /* OBJECT */ 
    opt = (await Dom.func_Create( "option" ,    filter,   "Filter - Show All"));
@@ -1081,12 +1036,12 @@ QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y'
    grpa = (await Dom.func_Create( "optgroup" ,    filter));
    grpa.label = "Author";
    var i = 0;  /* INTEGER */ 
-   var ___v0000000187 = 0; ___l0000000186: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v0000000187++;   if (___v0000000187 % 100 == 0) { await QB.autoLimit(); }
+   var ___v7671117 = 0; ___l5248684: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v7671117++;   if (___v7671117 % 100 == 0) { await QB.autoLimit(); }
       opt = (await Dom.func_Create( "option" ,    grpc,   QB.arrayValue(clist, [ i]).value));
       opt.ftype = "category";
       opt.value = QB.arrayValue(clist, [ i]).value;
    } 
-   var ___v0000000189 = 0; ___l0000000188: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v0000000189++;   if (___v0000000189 % 100 == 0) { await QB.autoLimit(); }
+   var ___v5924582 = 0; ___l535045: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v5924582++;   if (___v5924582 % 100 == 0) { await QB.autoLimit(); }
       opt = (await Dom.func_Create( "option" ,    grpa,   QB.arrayValue(alist, [ i]).value));
       opt.ftype = "author";
       opt.value = QB.arrayValue(alist, [ i]).value;
@@ -1117,6 +1072,7 @@ QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y'
    opt = (await Dom.func_Create( "option" ,    server,   "Development (github.io)"));
    opt.value = "https://boxgaming.github.io/qbjs/";
    if ((QB.func_InStr(  document.location.host,   "localhost")) ) {
+      baseImgUrl = "";
       opt = (await Dom.func_Create( "option" ,    server,   "Local"));
       opt.value = "http://localhost:8080/index.html";
    }
@@ -1128,15 +1084,15 @@ QB.start(); QB.setTypeMap({ GXPOSITION:[{ name: 'x', type: 'LONG' }, { name: 'y'
    iframe.src =  server.value;
    var win = {};  /* OBJECT */ 
    //-------- BEGIN JS native code block --------
-       win = window
-   //-------- END JS native code block --------
+    win = window
+//-------- END JS native code block --------
    await Dom.sub_Event(  win,   "resize" ,    sub_OnResize);
    await sub_FireResize();
    if ( selectedFilter) {
       //-------- BEGIN JS native code block --------
-              filter.value = decodeURI(selectedFilter)
-              filter.dispatchEvent(new Event("change"));
-      //-------- END JS native code block --------
+        filter.value = decodeURI(selectedFilter)
+        filter.dispatchEvent(new Event("change"));
+//-------- END JS native code block --------
    }
    if ( selectedSample) {
       iframe.src =  server.value + (await func_SampleURL(  selectedSample));
@@ -1156,8 +1112,8 @@ if (QB.halted()) { return; };
       filename = "https://raw.githubusercontent.com/boxgaming/qbjs-samples/refs/heads/main/collections/"  +  collection + ".txt?ts="  +  ts;
    }
    await QB.sub_Open(filename, QB.INPUT, 1);
-   var ___v000000018B = 0; ___l000000018A: while (~(QB.func_EOF(  1))) { if (QB.halted()) { return; }___v000000018B++;   if (___v000000018B % 100 == 0) { await QB.autoLimit(); }
-      var ___v000000018C = new Array( 5); await QB.sub_InputFromFile(1, ___v000000018C);    path = ___v000000018C[ 0];    pname = ___v000000018C[ 1];    author = ___v000000018C[ 2];    desc = ___v000000018C[ 3];    categories = ___v000000018C[ 4]; 
+   var ___v2981654 = 0; ___l4687001: while (~(QB.func_EOF(  1))) { if (QB.halted()) { return; }___v2981654++;   if (___v2981654 % 100 == 0) { await QB.autoLimit(); }
+      var ___v6226967 = new Array( 5); await QB.sub_InputFromFile(1, ___v6226967);    path = ___v6226967[ 0];    pname = ___v6226967[ 1];    author = ___v6226967[ 2];    desc = ___v6226967[ 3];    categories = ___v6226967[ 4]; 
       var li = {};  /* OBJECT */ var a = {};  /* OBJECT */ 
       li = (await Dom.func_Create( "li" ,    slist));
       a = (await Dom.func_Create( "a" ,    li,    pname));
@@ -1233,7 +1189,7 @@ if (QB.halted()) { return; };
       o = QB.arrayValue(cmap, [ opt.value]).value;
    }
    var i = 0;  /* INTEGER */ 
-   var ___v000000018E = 0; ___l000000018D: for ( i=  0; (1 > 0) ? ( i <=  o.length -  1) : ( i >=  o.length -  1);  i+=1) { if (QB.halted()) { return; } ___v000000018E++;   if (___v000000018E % 100 == 0) { await QB.autoLimit(); }
+   var ___v2637929 = 0; ___l6478212: for ( i=  0; (1 > 0) ? ( i <=  o.length -  1) : ( i >=  o.length -  1);  i+=1) { if (QB.halted()) { return; } ___v2637929++;   if (___v2637929 % 100 == 0) { await QB.autoLimit(); }
       o[i].style.display = "list-item";
    } 
 }
@@ -1261,12 +1217,12 @@ async function sub_SetVisible(visible/*INTEGER*/) {
 if (QB.halted()) { return; }; visible = Math.round(visible); 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       var child = slist.firstChild;
-       while (child) {
-           child.style.display = visible ? "list-item": "none";
-           child = child.nextSibling;
-       }
-   //-------- END JS native code block --------
+    var child = slist.firstChild;
+    while (child) {
+        child.style.display = visible ? "list-item": "none";
+        child = child.nextSibling;
+    }
+//-------- END JS native code block --------
 }
 async function sub_MapAuthors(authors/*STRING*/,li/*OBJECT*/) {
 if (QB.halted()) { return; }; 
@@ -1274,23 +1230,23 @@ if (QB.halted()) { return; };
    var aarray = QB.initArray([{l:0,u: 0}], '');  /* STRING */ 
    await String.sub_Split(  authors,   "," ,   aarray);
    var ai = 0;  /* INTEGER */ 
-   var ___v0000000190 = 0; ___l000000018F: for ( ai=  1; (1 > 0) ? ( ai <= (QB.func_UBound(  aarray))) : ( ai >= (QB.func_UBound(  aarray)));  ai+=1) { if (QB.halted()) { return; } ___v0000000190++;   if (___v0000000190 % 100 == 0) { await QB.autoLimit(); }
+   var ___v8298016 = 0; ___l2793421: for ( ai=  1; (1 > 0) ? ( ai <= (QB.func_UBound(  aarray))) : ( ai >= (QB.func_UBound(  aarray)));  ai+=1) { if (QB.halted()) { return; } ___v8298016++;   if (___v8298016 % 100 == 0) { await QB.autoLimit(); }
       var author = '';  /* STRING */ 
       author = (QB.func__Trim( QB.arrayValue(aarray, [ ai]).value));
       var o = {};  /* OBJECT */ 
       o = QB.arrayValue(amap, [ author]).value;
       //-------- BEGIN JS native code block --------
-                  if (o == undefined || o.length == undefined) {
-                      o = [];
-                  }
-                  o.push(li);
-      //-------- END JS native code block --------
+            if (o == undefined || o.length == undefined) {
+                o = [];
+            }
+            o.push(li);
+//-------- END JS native code block --------
       QB.arrayValue(amap, [ author]).value =  o;
       var found = 0;  /* INTEGER */ var i = 0;  /* INTEGER */ 
-      var ___v0000000192 = 0; ___l0000000191: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v0000000192++;   if (___v0000000192 % 100 == 0) { await QB.autoLimit(); }
+      var ___v5891630 = 0; ___l8246021: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  alist))) : ( i >= (QB.func_UBound(  alist)));  i+=1) { if (QB.halted()) { return; } ___v5891630++;   if (___v5891630 % 100 == 0) { await QB.autoLimit(); }
          if (QB.arrayValue(alist, [ i]).value  ==   author) {
             found = Math.round(  - 1 );
-            break ___l0000000191;
+            break ___l8246021;
          }
       } 
       if (~ found) {
@@ -1307,23 +1263,23 @@ if (QB.halted()) { return; };
    var carray = QB.initArray([{l:0,u: 0}], '');  /* STRING */ 
    await String.sub_Split(  categories,   "," ,   carray);
    var ci = 0;  /* INTEGER */ 
-   var ___v0000000194 = 0; ___l0000000193: for ( ci=  1; (1 > 0) ? ( ci <= (QB.func_UBound(  carray))) : ( ci >= (QB.func_UBound(  carray)));  ci+=1) { if (QB.halted()) { return; } ___v0000000194++;   if (___v0000000194 % 100 == 0) { await QB.autoLimit(); }
+   var ___v9109643 = 0; ___l9860932: for ( ci=  1; (1 > 0) ? ( ci <= (QB.func_UBound(  carray))) : ( ci >= (QB.func_UBound(  carray)));  ci+=1) { if (QB.halted()) { return; } ___v9109643++;   if (___v9109643 % 100 == 0) { await QB.autoLimit(); }
       var category = '';  /* STRING */ 
       category = (QB.func__Trim( QB.arrayValue(carray, [ ci]).value));
       var o = {};  /* OBJECT */ 
       o = QB.arrayValue(cmap, [ category]).value;
       //-------- BEGIN JS native code block --------
-                  if (o == undefined || o.length == undefined) {
-                      o = [];
-                  }
-                  o.push(li);
-      //-------- END JS native code block --------
+            if (o == undefined || o.length == undefined) {
+                o = [];
+            }
+            o.push(li);
+//-------- END JS native code block --------
       QB.arrayValue(cmap, [ category]).value =  o;
       var found = 0;  /* INTEGER */ var i = 0;  /* INTEGER */ 
-      var ___v0000000196 = 0; ___l0000000195: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v0000000196++;   if (___v0000000196 % 100 == 0) { await QB.autoLimit(); }
+      var ___v6951155 = 0; ___l2268660: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  clist))) : ( i >= (QB.func_UBound(  clist)));  i+=1) { if (QB.halted()) { return; } ___v6951155++;   if (___v6951155 % 100 == 0) { await QB.autoLimit(); }
          if (QB.arrayValue(clist, [ i]).value  ==   category) {
             found = Math.round(  - 1 );
-            break ___l0000000195;
+            break ___l2268660;
          }
       } 
       if (~ found) {
@@ -1339,22 +1295,22 @@ if (QB.halted()) { return; };
 /* implicit variables: */ 
    var array = {};  /* OBJECT */ 
    //-------- BEGIN JS native code block --------
-           array = [];
-   //-------- END JS native code block --------
+        array = [];
+//-------- END JS native code block --------
    var i = 0;  /* INTEGER */ 
-   var ___v0000000198 = 0; ___l0000000197: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  qbarray))) : ( i >= (QB.func_UBound(  qbarray)));  i+=1) { if (QB.halted()) { return; } ___v0000000198++;   if (___v0000000198 % 100 == 0) { await QB.autoLimit(); }
+   var ___v2439314 = 0; ___l9800032: for ( i=  1; (1 > 0) ? ( i <= (QB.func_UBound(  qbarray))) : ( i >= (QB.func_UBound(  qbarray)));  i+=1) { if (QB.halted()) { return; } ___v2439314++;   if (___v2439314 % 100 == 0) { await QB.autoLimit(); }
       var o = {};  /* OBJECT */ 
       o = QB.arrayValue(qbarray, [ i]).value;
       //-------- BEGIN JS native code block --------
-                  array.push(o);
-      //-------- END JS native code block --------
+            array.push(o);
+//-------- END JS native code block --------
    } 
    //-------- BEGIN JS native code block --------
-           array.sort(function (a, b) {
-               return a.toLowerCase().localeCompare(b.toLowerCase());
-           });
-   //-------- END JS native code block --------
-   var ___v000000019A = 0; ___l0000000199: for ( i=  0; (1 > 0) ? ( i <=  array.length -  1) : ( i >=  array.length -  1);  i+=1) { if (QB.halted()) { return; } ___v000000019A++;   if (___v000000019A % 100 == 0) { await QB.autoLimit(); }
+        array.sort(function (a, b) {
+            return a.toLowerCase().localeCompare(b.toLowerCase());
+        });
+//-------- END JS native code block --------
+   var ___v1063697 = 0; ___l5338731: for ( i=  0; (1 > 0) ? ( i <=  array.length -  1) : ( i >=  array.length -  1);  i+=1) { if (QB.halted()) { return; } ___v1063697++;   if (___v1063697 % 100 == 0) { await QB.autoLimit(); }
       QB.arrayValue(qbarray, [ i + 1]).value =  array[i];
    } 
 }
@@ -1362,31 +1318,31 @@ async function sub_SortList(list/*OBJECT*/) {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       var i, switching, b, shouldSwitch;
-       switching = true;
-       while (switching) {
-           switching = false;
-           b = list.getElementsByTagName("LI");
-           for (i = 0; i < (b.length - 1); i++) {
-               shouldSwitch = false;
-               if (b[i].sortName.toLowerCase().localeCompare(b[i + 1].sortName.toLowerCase()) > 0) {
-                   shouldSwitch = true;
-                   break;
-               }
-           }
-           if (shouldSwitch) {
-               b[i].parentNode.insertBefore(b[i + 1], b[i]);
-               switching = true;
-           }
-       }
-   //-------- END JS native code block --------
+    var i, switching, b, shouldSwitch;
+    switching = true;
+    while (switching) {
+        switching = false;
+        b = list.getElementsByTagName("LI");
+        for (i = 0; i < (b.length - 1); i++) {
+            shouldSwitch = false;
+            if (b[i].sortName.toLowerCase().localeCompare(b[i + 1].sortName.toLowerCase()) > 0) {
+                shouldSwitch = true;
+                break;
+            }
+        }
+        if (shouldSwitch) {
+            b[i].parentNode.insertBefore(b[i + 1], b[i]);
+            switching = true;
+        }
+    }
+//-------- END JS native code block --------
 }
 async function sub_FireResize() {
 if (QB.halted()) { return; }; 
 /* implicit variables: */ 
    //-------- BEGIN JS native code block --------
-       window.dispatchEvent(new Event("resize"));
-   //-------- END JS native code block --------
+    window.dispatchEvent(new Event("resize"));
+//-------- END JS native code block --------
 }
 
 }
