@@ -74,3 +74,6 @@
 "dragon-warrior-2021-08-26.zip", "Dragon Warrior", "Cobalt", "QB64 version of Nintendo Dragon Quest (Dragon Warrior).", "game, rpg, *REM no space, *_MEM, *_CLEARCOLOR, *ON TIMER"
 "droppingballs.bas", "Dropping Balls", "bplus", "Dropping Balls an attempt to build a pile by adjusting drop rate, elasticity, and gravity.", "gravity, collisions, qbjs"
 "drug3d.bas", "Drug3D", "Kevin B. Kohler", "Drug Runner 3d demo", "game, 3d, legacy, *PALETTE, *Legacy Loop Delay"
+"eliza.zip", "Eliza", "missing", "The original chatbot, Eliza.", "ai, eliza, qbjs"
+"ellipse-intersect-line.bas", "Ellipse Intersecting Line", "STxAxTIC", "... all I could think is "why stop at circles when you can do ellipses?", "geometry, intersections, *NoPrefix"
+"esp.bas", "ESP", "Tom Sales", "prompts you to guess an H or a T, tells you the outcome of the toss (Heads or Tails), displays the total number of YES (correct) and NO (incorrect) responses, and tells you your score (the percentage of correct guesses).", "statistics, dos world, 254 chars, *CLEAR"
