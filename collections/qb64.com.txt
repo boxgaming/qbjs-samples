@@ -181,3 +181,6 @@
 "plasmawaves.bas", "Plasma Waves", "missing", "", "screensaver, plasma"
 "platform.zip", "Platform", "Fellippe Heitor", "What does a 2D platform game take?", "game, platform, *JS Reserved Words, _CLEARCOLOR"
 "plumeria.bas", "Plumeria", "Vince", "Plumeria demo by Vince.", "2d, graphics"
+"pongsource.bas", "Pong BJ", "bj mccann", "Pong Clone", "game, pong, legacy, *WIDTH statement, *Legacy Loop Delay"
+"tennis.zip", "Pong Tennis", "Alex Beighton", "", "game, pong, legacy"
+"ch13_6.bas", "Pull-down Menu", "Abacus", "", "gui, menu, *VIEW"
