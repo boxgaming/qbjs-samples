@@ -115,3 +115,4 @@
 "tinybasic.zip", "Tiny Basic", "eddavis", "Tiny Basic by Ed Davis", "Interpreter"
 "thermal.bas", "Thermal", "FellippeHeitor", "Mouse Heat Map - Keep the mouse still: the spot keeps heating up and the heat spreads to its neighbors. When the mouse leaves, the area slowly cools down. Sparks rise from the hot areas.", "Graphics"
 "golden-christmas-ornament.bas", "Golden Christmas Ornament", "FellippeHeitor", "A glitter ball whose particles 'light up' from an emerging light source.  Drag the light with the mouse (or a finger) to reveal other parts of the ball.", "Holiday, Christmas"
+"sunset-moonrise.bas", "Sunset / Moonrise", "Delsus", "Endless day/night cycle on the sea", "Graphics"
